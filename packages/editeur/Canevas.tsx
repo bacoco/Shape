@@ -1,6 +1,6 @@
 import {Planche,type Cadre} from './Planche'
 import {diffuser} from './canal'
-import {useEffect,useRef,useState} from 'react'
+import {useEffect,useRef,useState,type ReactNode} from 'react'
 import {createPortal} from 'react-dom'
 import type {Catalog} from '@a2ui/web_core'
 import {appeler} from '../rendu/direct'
@@ -85,7 +85,7 @@ function Attribution({action}:{action:Intervention}){
   return <><b>{action.auteur}</b> · {action.annulation?tr('annulation','undo'):action.champ==='libelle'?tr('libellé','label'):action.champ==='titre'?tr('titre','title'):tr('texte','text')} · {action.id} <small>#{action.intervention.slice(0,8)}</small></>
 }
 export type Memoire={liens?:boolean,cadre?:Cadre,grille?:boolean,vue?:Vue}
-export function Canevas({catalogue,retour,selection,memoire,retourProjets}:{catalogue:Catalogue,retourProjets?:boolean,memoire?:Memoire,retour?:()=>void,selection?:(page:string,mode:'Utiliser'|'Montrer')=>Promise<void>}){
+export function Canevas({catalogue,retour,selection,memoire,retourProjets,design}:{design?:ReactNode,catalogue:Catalogue,retourProjets?:boolean,memoire?:Memoire,retour?:()=>void,selection?:(page:string,mode:'Utiliser'|'Montrer')=>Promise<void>}){
   const [vue,recevoir]=useState<Vue|undefined>(memoire?.vue)
   const [grille,basculer]=useState(memoire?.grille??new URLSearchParams(location.search).has('suivi'))
   const bascule=(active:boolean)=>{if(memoire)memoire.grille=active;basculer(active)}
@@ -140,6 +140,7 @@ export function Canevas({catalogue,retour,selection,memoire,retourProjets}:{cata
       <button aria-pressed={!grille} onClick={()=>bascule(false)}>{intitule('vue libre','freeform')}</button>
       <button aria-pressed={grille} onClick={()=>bascule(true)}>{intitule('grille','grid')}</button>
     </div>}
+    {design}
   </div>
   if(!grille&&vue&&pages.length)return <>
     {erreur&&<p role="alert">{erreur}</p>}

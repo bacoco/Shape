@@ -7,7 +7,7 @@ import {useIsDark} from '@codegouvfr/react-dsfr/useIsDark'
 import {Micro} from './packages/editeur/Micro'
 import {createRoot} from 'react-dom/client'
 import {startReactDsfr} from '@codegouvfr/react-dsfr/spa'
-import {Display} from './catalogues/dsfr/suite'
+import {ActionOrigine,Display} from './catalogues/dsfr/suite'
 import {catalogueDsfr} from './catalogues/dsfr/catalogue-dsfr'
 import {creerMoteur} from './packages/rendu/moteur'
 import {Surfaces} from './packages/rendu/Surfaces'
@@ -21,10 +21,15 @@ function AtelierProjet(){
   const {isDark}=useIsDark()
   const g=palette.gabarits.find(g=>g.cle===theme?.gabarit)
   const global=theme?.styles['*']
-  const actif=g&&{nom:g.nom,apercu:{...g.apercu,...global?.light,...(isDark&&global?.dark)}}
+  const officiel=theme?.mode==='officiel'
+  const actif=theme&&{
+    cle:g?.cle??(officiel?'':undefined),
+    nom:g?.nom??(officiel?palette.nom:'Personnalisé'),
+    apercu:{...palette.apercu,...(isDark&&palette.dark),...g?.apercu,...global?.light,...(isDark&&global?.dark)}
+  }
   return <>
     <div id="theme-canevas"><ThemeRendu theme={theme}/></div>
-    <Editeur catalogue={catalogueDsfr} designs={{...palette,actif}}/>
+    <Editeur catalogue={catalogueDsfr} designs={{...palette,actif,revision:theme?.revision,ActionOrigine:officiel?ActionOrigine:undefined}}/>
   </>
 }
 const params=new URLSearchParams(location.search)

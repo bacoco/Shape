@@ -33,6 +33,12 @@ import {ProConnectButton} from '@codegouvfr/react-dsfr/ProConnectButton'
 import {Follow} from '@codegouvfr/react-dsfr/Follow'
 import {Button} from '@codegouvfr/react-dsfr/Button'
 
+// Les actions de l’écran de départ utilisent les mêmes boutons que les pages.
+export function ActionOrigine({libelle,action,retour}:{libelle:string,action:()=>void,retour?:boolean}){
+  return retour?<Button priority="secondary" onClick={action}>{libelle}</Button>
+    :<Button iconId="fr-icon-arrow-right-line" iconPosition="right" onClick={action}>{libelle}</Button>
+}
+
 function Dialogue({titre,texte}:{titre:string,texte:string}){
   const id=useId()
   const modal=useMemo(()=>createModal({id:'dialogue-'+id.replace(/\W/g,''),isOpenedByDefault:false}),[id])

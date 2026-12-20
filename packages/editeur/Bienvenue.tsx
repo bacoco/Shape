@@ -4,7 +4,8 @@ import {Canevas,type Memoire} from './Canevas'
 import {canalLocal} from '../adresse'
 import {useEffect,useRef,useState} from 'react'
 import type {Projet} from './projet'
-import {Projets,styleDesign} from './Projets'
+import {AccesDesigns,styleDesign} from './Designs'
+import {Projets} from './Projets'
 import {diffuser,useCanal} from './canal'
 import type {PaletteModele} from './Style'
 
@@ -12,7 +13,7 @@ const cle=canalLocal('shape-bienvenue')
 const hote=window.frameElement?.matches('iframe[title="Maquette"]')?window.parent:window
 const estCanevas=()=>hote.location.hash==='#canevas'||hote.location.search==='?canevas'
 const mesProjets=()=>hote.location.hash==='#projets'
-export function Bienvenue({projet,catalogue,designs}:{projet:Projet,catalogue:Catalog<any,any>,designs?:PaletteModele}){
+export function Bienvenue({projet,catalogue,designs,ouvrirDesigns}:{ouvrirDesigns:()=>void,projet:Projet,catalogue:Catalog<any,any>,designs?:PaletteModele}){
   const {demarrage,pages,active,accueil}=projet.etat
   const [vu,voir]=useState(()=>estCanevas()||mesProjets()?null:sessionStorage.getItem(cle))
   const [galerie,montrer]=useState(estCanevas)
@@ -72,17 +73,23 @@ export function Bienvenue({projet,catalogue,designs}:{projet:Projet,catalogue:Ca
     window.addEventListener('keydown',touche)
     return ()=>window.removeEventListener('keydown',touche)
   },[ouvert,galerie,liste])
+  const Action=designs?.ActionOrigine
+  const acces=designs?.gabarits?.length?<AccesDesigns designs={designs} actif={designs.actif} ouvrir={ouvrirDesigns}/>:null
+  const projets=()=>naviguer('projets')
+  const ecrire=()=>diffuser({type:'ouvrir-chat'})
   const nom=pages.find(p=>p.id===active)?.nom
   // Le comparateur appartient à la maquette. Afficher le canevas suspend la comparaison sans perdre le lot.
   if(!ouvert&&demarrage&&accueil&&active===accueil&&(projet.etat.mode??'Utiliser')==='Utiliser')return <div className="bienvenue debut-projet"
-    data-design={designs?.actif?.nom} style={designs?.actif&&styleDesign(designs,designs.actif)}>
-    <button onClick={()=>naviguer('projets')}>← Mes projets</button>
+    data-design={designs?.actif?.nom} data-origine={Action?true:undefined} style={designs?.actif&&styleDesign(designs,designs.actif)}>
+    <header>
+      {Action?<Action retour libelle="← Mes projets" action={projets}/>:<button className="retour-projets" onClick={projets}>← Mes projets</button>}
+      {acces}
+    </header>
     <div>
-      {designs?.actif&&<span className="design-actif" role="status">{designs.actif.nom}</span>}
       <h1>{projet.etat.nomProjet||'Nouveau projet'}</h1>
       <p>Décrivez les pages que vous voulez créer dans le chat de la télécommande.</p>
       <blockquote>« Crée un site de réservation avec un accueil, un calendrier et une page de confirmation. »</blockquote>
-      <button onClick={()=>diffuser({type:'ouvrir-chat'})}>Écrire dans le chat →</button>
+      {Action?<Action libelle="Écrire dans le chat" action={ecrire}/>:<button onClick={ecrire}>Écrire dans le chat →</button>}
     </div>
   </div>
   if(!ouvert)return <>
@@ -90,10 +97,11 @@ export function Bienvenue({projet,catalogue,designs}:{projet:Projet,catalogue:Ca
     {demarrage&&nombre>0?<nav className="retour-canevas" aria-label="Navigation du projet">
       <button onClick={ouvrir}>← Retour au canevas</button>
       <span>{nom}</span>
+      {acces}
     </nav>:null}
   </>
   if(galerie)return <div className="bienvenue bienvenue-galerie" role="dialog" aria-modal="true" aria-label="Canevas des pages">
-    <Canevas memoire={memoire.current} catalogue={catalogue} retourProjets={retourListe.current} retour={()=>naviguer(retourListe.current?'projets':'accueil')} selection={async(active,mode)=>{
+    <Canevas design={acces} memoire={memoire.current} catalogue={catalogue} retourProjets={retourListe.current} retour={()=>naviguer(retourListe.current?'projets':'accueil')} selection={async(active,mode)=>{
       if(!await projet.piloter({active,mode}))throw Error('Écran indisponible.')
       fermer()
     }}/>

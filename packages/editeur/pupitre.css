@@ -542,10 +542,10 @@ body:has(.remote-dock),.remote-dock .defilement {background:#f0effb}
 /* Sous-onglets du style : restent visibles pendant le défilement. */
 .style-projet .rubriques{position:sticky;top:0;z-index:2;margin-bottom:16px}
 .pupitre .rubriques button{font-size:14px;padding-block:8px}
-.style-projet .gabarits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px}
-.pupitre .style-projet .gabarits button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:12px;min-height:72px;font-weight:600}
-.style-projet .gabarits button small{font-weight:400;color:var(--doux);font-size:12px;line-height:1.35}
-.pupitre .style-projet .gabarits button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent)}
+.parcourir-designs{display:flex;gap:8px;margin:8px 0}
+.parcourir-designs .acces-designs{flex:1}
+.pupitre .style-projet .parcourir-designs button[title]{min-width:44px;background:white;border:1px solid var(--ligne);color:var(--accent)}
+.pupitre .style-projet .parcourir-designs button[title]:hover{border-color:var(--accent)}
 /* Onglet Édition de la télécommande : un outil à la fois, l'élément choisi et ses actions, puis la structure repliable. */
 .pupitre .edition-distante nav.outils-edition{display:flex;gap:4px;background:#e8ebf0;padding:4px;border-radius:12px;margin:0 0 8px}
 .pupitre .edition-distante nav.outils-edition button{flex:1;flex-direction:column;justify-content:center;gap:4px;min-height:56px;padding:6px 2px;font-size:13px;color:var(--doux);background:transparent}

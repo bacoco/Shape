@@ -4,6 +4,7 @@ import {Fenetres,ouvrir} from './Fenetres'
 import {useCallback,useState,useEffect} from 'react'
 import type {Catalog} from '@a2ui/web_core'
 import {Gestes} from './Gestes'
+import {GalerieProjet} from './Designs'
 import {Bienvenue} from './Bienvenue'
 import {signalerApercu,useCanal} from './canal'
 import {SuiviMiseEnForme} from './MiseEnForme'
@@ -19,6 +20,15 @@ export function Editeur({catalogue,designs}:{catalogue:Catalog<any,any>,designs?
   const action=useCallback((m:any)=>afficher(m.action?'Action reçue · '+m.action.name:'Erreur de rendu'),[])
   const projet=useProjet()
   const parcours=useParcours(projet.etat)
+  const [galerie,montrerGalerie]=useState(false)
+  const ouvrirDesigns=()=>montrerGalerie(true)
+  useCanal(m=>{
+    if(m.type!=='choisir-design')return
+    const modal=document.querySelector('dialog[open]')
+    // Si la création est en cours, la sélection reste un brouillon.
+    if(modal)modal.querySelector<HTMLButtonElement>('.voir-designs')?.click()
+    else ouvrirDesigns()
+  })
   const [effacement,actualiser]=useState(0)
   useCanal(m=>{if(m.type==='effacement'&&m.page===projet.etat.active)actualiser(n=>n+1)})
   useEffect(()=>couple?signalerApercu():undefined,[])
@@ -29,7 +39,8 @@ export function Editeur({catalogue,designs}:{catalogue:Catalog<any,any>,designs?
     return ()=>window.removeEventListener('ouvrir-telecommande',lancer)
   },[surfaceId])
   if(couple)return <div className="apercu prototype">
-    <Bienvenue projet={projet} catalogue={catalogue} designs={designs}/>
+    <Bienvenue projet={projet} catalogue={catalogue} designs={designs} ouvrirDesigns={ouvrirDesigns}/>
+    {galerie&&designs&&<GalerieProjet designs={designs} fermer={()=>montrerGalerie(false)}/>}
     {parcours.commandes}
     {projet.etat.mode==='Utiliser'&&projet.etat.pages.length>0&&<Guidage key={projet.etat.active+':'+projet.etat.session} projet={projet}/>}
     <SuiviMiseEnForme etat={projet.etat.miseEnForme} flottant/>

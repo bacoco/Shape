@@ -3,7 +3,7 @@ import {useEffect,useRef,useState} from 'react'
 
 // L'aperçu et la télécommande sont deux onglets de la même origine : ils se parlent sans passer par le serveur.
 // « apercu » : l'aperçu signale qu'il est ouvert, toutes les deux secondes.
-export type Message={type:'esquisse'|'effacement',page:string}|{type:'dessiner'}|{type:'ajouter'}|{type:'survol',id?:string}|{type:'apercu'}|{type:'vignettes',liens?:boolean}|{type:'accueil'|'mes-projets'|'nouveau-projet'|'editer-page'|'voir-page'|'ouvrir-chat'}
+export type Message={type:'esquisse'|'effacement',page:string}|{type:'dessiner'}|{type:'ajouter'}|{type:'survol',id?:string}|{type:'apercu'}|{type:'vignettes',liens?:boolean}|{type:'accueil'|'mes-projets'|'nouveau-projet'|'editer-page'|'voir-page'|'ouvrir-chat'|'choisir-design'}
 const canal=typeof BroadcastChannel==='function'?new BroadcastChannel(canalLocal('shape-atelier')):undefined
 export const diffuser=(m:Message)=>canal?.postMessage(m)
 export function useCanal(recevoir:(m:Message)=>void){

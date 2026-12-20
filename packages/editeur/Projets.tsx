@@ -1,4 +1,5 @@
-import {useEffect,useRef,useState,type CSSProperties} from 'react'
+import {useEffect,useRef,useState} from 'react'
+import {GalerieDesign,styleDesign} from './Designs'
 import {appeler} from '../rendu/direct'
 import {aArchiver,creerProjet} from './creation'
 import {initial} from './projet'
@@ -17,43 +18,6 @@ function compte(pages:number,esquisses?:number){
   if(esquisses===undefined||!esquisses)return n(pages,'page')
   const reste=pages-esquisses
   return n(esquisses,'esquisse')+(reste?' · '+reste+(reste===1?' autre page':' autres pages'):'')
-}
-
-// Le menu, les cartes et le grand aperçu partagent les mêmes valeurs du catalogue.
-type Design=NonNullable<PaletteModele['gabarits']>[number]
-export function styleDesign(designs:PaletteModele,g?:Pick<Design,'apercu'>){
-  const v=(g?g.apercu:designs.apercu)??designs.light
-  return Object.fromEntries(Object.entries(v).map(([nom,valeur])=>['--'+nom,valeur])) as CSSProperties
-}
-
-const normaliser=(texte:string)=>texte.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim()
-function GalerieDesign({designs,valeur,choisir,retour}:{designs:PaletteModele,valeur:string,choisir:(v:string)=>void,retour:()=>void}){
-  const [recherche,chercher]=useState('')
-  const liste=useRef<HTMLDivElement>(null)
-  const tous=[{cle:'',nom:designs.nom+' · par défaut',apercu:designs.apercu},...designs.gabarits??[]]
-  const visibles=tous.filter(g=>normaliser(g.nom+' '+(g.source??'')).includes(normaliser(recherche)))
-  useEffect(()=>{
-    liste.current?.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'})
-  },[])
-  return <section className="galerie-design">
-    <header>
-      <h2 id="titre-galerie">Choisir un design</h2>
-      <button type="button" onClick={retour}>Retour</button>
-    </header>
-    <input type="search" autoFocus aria-label="Rechercher un design" placeholder="Rechercher un design"
-      value={recherche} onChange={e=>{chercher(e.target.value);liste.current?.scrollTo(0,0)}}/>
-    <div className="cartes-design" ref={liste}>
-      {visibles.map(g=><button key={g.cle} type="button" aria-label={g.nom} aria-pressed={valeur===g.cle} onClick={()=>choisir(g.cle)}>
-        <span className="apercu-design" aria-hidden="true" style={styleDesign(designs,g)}>
-          <b>Atelier du port</b>
-          <span>Dessin et peinture</span>
-          <span className="exemple-action">Voir les ateliers</span>
-        </span>
-        <span className="nom-design">{g.nom}{valeur===g.cle&&<span>✓</span>}</span>
-      </button>)}
-      {!visibles.length&&<p role="status">Aucun design trouvé.</p>}
-    </div>
-  </section>
 }
 
 function ChoixDesign({designs,valeur,choisir,desactive,ouvrir}:{designs:PaletteModele,valeur:string,choisir:(v:string)=>void,desactive:boolean,ouvrir:()=>void}){
