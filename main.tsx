@@ -1,7 +1,9 @@
 import {Canevas} from './packages/editeur/Canevas'
 import {Apercu,exemple} from './packages/chatbot/Apercu'
 import {palette} from './catalogues/dsfr/palette'
-import {ThemePrototype} from './catalogues/dsfr/Theme'
+import {ThemePrototype,ThemeRendu} from './catalogues/dsfr/Theme'
+import {useTheme} from './packages/themes/suivre'
+import {useIsDark} from '@codegouvfr/react-dsfr/useIsDark'
 import {Micro} from './packages/editeur/Micro'
 import {createRoot} from 'react-dom/client'
 import {startReactDsfr} from '@codegouvfr/react-dsfr/spa'
@@ -13,6 +15,18 @@ import {creation, exemples} from './catalogues/dsfr/exemples.mjs'
 import {Direct} from './packages/rendu/direct'
 import {adresse} from './packages/adresse'
 import './packages/rendu/reperes.css'
+// Même flux pour le rendu des pages et l’écran qui précède la première page.
+function AtelierProjet(){
+  const theme=useTheme()
+  const {isDark}=useIsDark()
+  const g=palette.gabarits.find(g=>g.cle===theme?.gabarit)
+  const global=theme?.styles['*']
+  const actif=g&&{nom:g.nom,apercu:{...g.apercu,...global?.light,...(isDark&&global?.dark)}}
+  return <>
+    <div id="theme-canevas"><ThemeRendu theme={theme}/></div>
+    <Editeur catalogue={catalogueDsfr} designs={{...palette,actif}}/>
+  </>
+}
 const params=new URLSearchParams(location.search)
 const racine=createRoot(document.getElementById('root')!)
 import {Editeur} from './packages/editeur/Editeur'
@@ -38,7 +52,7 @@ if(location.pathname===adresse('/apercu-variante')||location.pathname===adresse(
 }else if(params.has('direct')||params.has('capture')){
   racine.render(<><Display/><ThemePrototype/><Direct catalogue={catalogueDsfr} capture={params.get('capture')} reperes={params.has('reperes')}/></>)
 }else if(params.has('editeur')||(!params.has('vue')&&document.documentElement.hasAttribute('data-autonome'))){
-  racine.render(<><Display/><div id="theme-canevas"><ThemePrototype/></div><Editeur catalogue={catalogueDsfr} designs={palette}/></>)
+  racine.render(<><Display/><AtelierProjet/></>)
 }else if(!params.has('vue')){
   racine.render(<><Display/><Atelier catalogue={catalogueDsfr}/></>)
 }else{

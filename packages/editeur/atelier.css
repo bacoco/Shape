@@ -161,3 +161,13 @@
 .cartes-design .exemple-action{margin-top:8px;padding:6px 12px}
 .cartes-design .nom-design{padding:8px 16px;min-height:44px;box-sizing:border-box;border-top:1px solid #102b421a}
 .cartes-design p{grid-column:1/-1;text-align:center}
+
+/* Sur un projet vide, montrer le design actif sans modifier les commandes de l’atelier. */
+.debut-projet[data-design]{background:var(--background);color:var(--foreground)}
+.debut-projet[data-design] h1{color:inherit;font-family:var(--titre-police,var(--font-sans));font-weight:var(--titre-poids,700);text-transform:var(--titre-casse,none);letter-spacing:var(--titre-interlettre,normal)}
+.debut-projet[data-design] :is(p,blockquote){font-family:var(--font-sans);color:inherit;border-color:var(--primary)}
+.debut-projet[data-design]>div button{font-family:var(--font-sans);text-transform:var(--bouton-casse,none);background:var(--primary);color:var(--primary-foreground);border-radius:var(--bouton-rayon,var(--radius))}
+.debut-projet[data-design]>div button:hover{text-decoration:underline;text-underline-offset:4px}
+.debut-projet[data-design] button:focus-visible{outline-color:var(--primary)}
+.debut-projet .design-actif{display:flex;align-items:center;gap:8px;margin-bottom:16px;font-weight:600}
+.debut-projet .design-actif::before{content:"";height:12px;width:12px;border-radius:50%;background:var(--primary)}

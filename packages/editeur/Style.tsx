@@ -42,7 +42,7 @@ function Reglette({nom,libelle,min,max,pas,unite,valeur,envoyer}:{nom:string,lib
 }
 const libelles={primary:'Action principale','primary-foreground':'Libellé du bouton',background:'Fond de page',foreground:'Corps de texte','muted-foreground':'Mentions et légendes',secondary:'Fond secondaire','secondary-foreground':'Écriture sur fond secondaire',accent:'Accent','accent-foreground':'Écriture sur accent',card:'Fond des cartes','card-foreground':'Écriture des cartes',border:'Bordure',ring:'Contour de focus',destructive:'Erreur'}
 // apercu : couleurs, typographie et formes du thème, pour la fenêtre « Nouveau projet ».
-export type PaletteModele={nom:string,police:string,light:Variables,dark:Variables,avertissement?:string,apercu?:Variables,gabarits?:{cle:string,nom:string,description?:string,source?:string,apercu?:Variables}[]}
+export type PaletteModele={nom:string,police:string,light:Variables,dark:Variables,avertissement?:string,apercu?:Variables,actif?:{nom:string,apercu:Variables},gabarits?:{cle:string,nom:string,description?:string,source?:string,apercu?:Variables}[]}
 const famille=(pile:string)=>pile.split(',')[0].replace(/["']/g,'').trim()
 export function Style({surfaceId,cible,modele,importer}:{importer?:()=>void,surfaceId:string,cible?:string,modele:PaletteModele}){
   const t=useTheme()

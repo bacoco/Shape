@@ -4,7 +4,7 @@ import {Canevas,type Memoire} from './Canevas'
 import {canalLocal} from '../adresse'
 import {useEffect,useRef,useState} from 'react'
 import type {Projet} from './projet'
-import {Projets} from './Projets'
+import {Projets,styleDesign} from './Projets'
 import {diffuser,useCanal} from './canal'
 import type {PaletteModele} from './Style'
 
@@ -74,9 +74,12 @@ export function Bienvenue({projet,catalogue,designs}:{projet:Projet,catalogue:Ca
   },[ouvert,galerie,liste])
   const nom=pages.find(p=>p.id===active)?.nom
   // Le comparateur appartient à la maquette. Afficher le canevas suspend la comparaison sans perdre le lot.
-  if(!ouvert&&demarrage&&active===accueil&&projet.etat.mode==='Utiliser')return <div className="bienvenue debut-projet">
+  if(!ouvert&&demarrage&&accueil&&active===accueil&&(projet.etat.mode??'Utiliser')==='Utiliser')return <div className="bienvenue debut-projet"
+    data-design={designs?.actif?.nom} style={designs?.actif&&styleDesign(designs,designs.actif)}>
     <button onClick={()=>naviguer('projets')}>← Mes projets</button>
-    <div><h1>{projet.etat.nomProjet||'Nouveau projet'}</h1>
+    <div>
+      {designs?.actif&&<span className="design-actif" role="status">{designs.actif.nom}</span>}
+      <h1>{projet.etat.nomProjet||'Nouveau projet'}</h1>
       <p>Décrivez les pages que vous voulez créer dans le chat de la télécommande.</p>
       <blockquote>« Crée un site de réservation avec un accueil, un calendrier et une page de confirmation. »</blockquote>
       <button onClick={()=>diffuser({type:'ouvrir-chat'})}>Écrire dans le chat →</button>

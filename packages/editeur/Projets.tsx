@@ -21,7 +21,7 @@ function compte(pages:number,esquisses?:number){
 
 // Le menu, les cartes et le grand aperçu partagent les mêmes valeurs du catalogue.
 type Design=NonNullable<PaletteModele['gabarits']>[number]
-function styleDesign(designs:PaletteModele,g?:Design){
+export function styleDesign(designs:PaletteModele,g?:Pick<Design,'apercu'>){
   const v=(g?g.apercu:designs.apercu)??designs.light
   return Object.fromEntries(Object.entries(v).map(([nom,valeur])=>['--'+nom,valeur])) as CSSProperties
 }

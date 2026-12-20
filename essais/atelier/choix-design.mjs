@@ -1,12 +1,13 @@
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
-import {writeFile} from 'node:fs/promises'
+import {tmpdir} from 'node:os'
+import {mkdtemp,rm,writeFile} from 'node:fs/promises'
 import {join} from 'node:path'
 import {avecServeur} from './client-mcp.mjs'
 
 // Même atelier à deux volets que l’accueil. L’adresse de test active le duo sur la boucle locale.
 const navigateur=await chromium.launch({executablePath:process.env.CHROME_PATH})
-async function scenario(accueil,verifier){
+async function scenario(accueil,verifier,env={}){
   await avecServeur(async({appel,url})=>{
     if(accueil)await appel('reinitialiser_projet',{revision:0,action:'nouveau',surfaceId:'maquette',confirmer:true})
     const p=await navigateur.newPage({viewport:{width:1440,height:900}})
@@ -37,15 +38,62 @@ async function scenario(accueil,verifier){
       return appel('lire_projet')
     }
     try{
-      console.log(url,accueil?'avec accueil':'sans page')
+      console.log(url,env.A2UI_DOSSIER?'après redémarrage':accueil?'avec accueil':'sans page')
       await p.goto(url)
       await verifier({appel,p,a,cle,dialogue,menu,nom,capture,nouveau,valider})
       assert.deepEqual(erreurs,[])
     }finally{await p.close()}
-  },{env:{A2UI_BASE_PATH:process.env.A2UI_BASE_PATH??'/',A2UI_PUBLIC_ORIGIN:'https://shape.example.invalid'}})
+  },{env:{A2UI_BASE_PATH:process.env.A2UI_BASE_PATH??'/',A2UI_PUBLIC_ORIGIN:'https://shape.example.invalid',...env}})
 }
 
 try{
+  // Un projet vide conservé sur disque retrouve son écran de démarrage même sans navigation en mémoire.
+  const dossier=await mkdtemp(join(tmpdir(),'shape-debut-'))
+  try{
+    const env={A2UI_DOSSIER:dossier}
+    await avecServeur(async({appel})=>{
+      await appel('reinitialiser_projet',{revision:0,action:'nouveau',nomProjet:'Atelier',surfaceId:'maquette',confirmer:true})
+      await appel('appliquer_gabarit',{gabarit:'hallmark_sticker'})
+    },{env})
+    await scenario(false,async({a,capture})=>{
+      await a.locator('.ligne-projet .ouvrir-projet').first().click()
+      await a.locator('.debut-projet').getByText('Sticker',{exact:true}).waitFor()
+      await capture('debut-redemarrage')
+      console.log('Projet vide rouvert après redémarrage avec le design Sticker.')
+    },env)
+  }finally{await rm(dossier,{recursive:true,force:true})}
+
+  // Sans page de contenu, le panneau de démarrage est la seule maquette visible.
+  await scenario(true,async({p,a,nom,nouveau,valider,capture})=>{
+    await p.setViewportSize({width:1456,height:948})
+    await nouveau()
+    await nom.fill('Atelier')
+    await valider()
+    const debut=a.locator('.debut-projet')
+    await debut.waitFor()
+    const tel=p.frameLocator('iframe[title="Télécommande"]')
+    await tel.getByRole('button',{name:'Style',exact:true}).click()
+    const cadre=tel.getByLabel('Cadre du projet')
+    const couleurs=()=>debut.evaluate(e=>[getComputedStyle(e).backgroundColor,
+      getComputedStyle(e.querySelector('h1')).textTransform,getComputedStyle(e.querySelector(':scope > div button')).backgroundColor])
+    const defaut=await couleurs()
+    await cadre.selectOption('gabarit:hallmark_sticker')
+    await a.locator('html[data-gabarit=hallmark_sticker]').waitFor({state:'attached'})
+    await capture('debut-sticker')
+    assert.deepEqual(await couleurs(),['rgb(245, 240, 231)','uppercase','rgb(211, 3, 106)'])
+    await debut.getByText('Sticker',{exact:true}).waitFor()
+    await cadre.selectOption('gabarit:nuit')
+    await a.locator('html[data-gabarit=nuit] style[data-theme-prototype][data-aspect=dark]').waitFor({state:'attached'})
+    await debut.getByText('Nuit',{exact:true}).waitFor()
+    await capture('debut-nuit')
+    assert.equal((await couleurs())[0],'rgb(1, 1, 2)')
+    await cadre.selectOption('officiel')
+    await a.locator('html:not([data-gabarit])').waitFor({state:'attached'})
+    await capture('debut-retour')
+    assert.deepEqual(await couleurs(),defaut)
+    console.log('Projet vide, Style change le fond, les titres et le bouton sur l’écran de démarrage. Sticker, Nuit, puis retour au design initial.')
+  })
+
   await scenario(true,async({appel,p,a,cle,dialogue,menu,nom,capture,nouveau,valider})=>{
     const b=p.frameLocator('iframe[title="Télécommande"]')
     const avant=await appel('lire_projet')
@@ -78,7 +126,8 @@ try{
       await capture('grille-'+width)
       assert.ok(await dialogue.evaluate(e=>e.scrollWidth<=e.clientWidth&&e.scrollHeight<=e.clientHeight))
       await p.keyboard.press('Escape')
-      assert.ok(await voir.evaluate(e=>e.matches(':focus')))
+      // Le retour du focus est planifié au prochain rafraîchissement du formulaire.
+      await voir.and(dialogue.locator(':focus')).waitFor()
       assert.equal(await menu.inputValue(),'')
     }
     await nom.focus()
