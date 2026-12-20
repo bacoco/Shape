@@ -1,0 +1,22 @@
+/* Gabarit Ultraviolet : réglages lus par ../commun.css. Adapté du thème Ultraviolet de Hallmark (MIT, voir LICENSE-hallmark). */
+:root[data-gabarit=ultraviolet] [data-surface] [data-noeud=root] {
+  --g-titre-police: 'Outfit', var(--font-sans);
+  --g-titre-poids: 500;
+  --g-titre-interlettre: -0.03em;
+  --g-titre-casse: lowercase;
+  --g-bouton-rayon: 999px;
+  --g-bouton-casse: lowercase;
+  --g-b2-fond: transparent;
+  --g-b2-texte: var(--foreground);
+  --g-b2-bord: var(--foreground);
+  --g-carte-rayon: 16px;
+  --g-carte-bord: transparent;
+  --g-carte-ombre: 0 1px 2px rgba(40, 20, 60, 0.06);
+  --g-carte-titre-police: 'Outfit', var(--font-sans);
+  --g-carte-titre-poids: 500;
+  --g-champ-rayon: 16px;
+  --g-nav-casse: lowercase;
+  --g-nav-rayon: 999px;
+  --g-nav-actif-fond: var(--accent);
+  --g-nav-actif-texte: var(--accent-foreground);
+}

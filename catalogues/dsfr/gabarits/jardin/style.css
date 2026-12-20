@@ -1,0 +1,17 @@
+/* Gabarit Jardin : réglages lus par ../commun.css. Adapté du thème Garden de Hallmark (MIT, voir LICENSE-hallmark). */
+:root[data-gabarit=jardin] [data-surface] [data-noeud=root] {
+  --g-titre-police: var(--font-serif);
+  --g-titre-poids: 600;
+  --g-titre-interlettre: -0.012em;
+  --g-bouton-rayon: 999px;
+  --g-b2-fond: transparent;
+  --g-b2-texte: var(--foreground);
+  --g-b2-bord: var(--input);
+  --g-carte-rayon: 4px;
+  --g-carte-bord: transparent;
+  --g-carte-titre-police: var(--font-serif);
+  --g-carte-titre-poids: 600;
+  --g-champ-rayon: 4px;
+  --g-encart-fond: var(--card);
+  --g-encart-texte: var(--foreground);
+}

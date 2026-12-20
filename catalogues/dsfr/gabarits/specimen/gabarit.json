@@ -1,0 +1,9 @@
+{
+  "nom": "Spécimen",
+  "ordre": 11,
+  "source": "Hallmark",
+  "origine": "specimen",
+  "aspect": "light",
+  "description": "Fond beige clair, grands titres noirs et angles droits. Inspiré de Specimen de Hallmark.",
+  "communs": {"Entete": {"marque": "aucune"}, "PiedPage": {"marque": "aucune"}}
+}

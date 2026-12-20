@@ -1,0 +1,21 @@
+/* Gabarit Spécimen : réglages lus par ../commun.css. Adapté du thème Specimen de Hallmark (MIT, voir LICENSE-hallmark). */
+:root[data-gabarit=specimen] [data-surface] [data-noeud=root] {
+  --g-titre-police: var(--font-serif);
+  --g-titre-poids: 400;
+  --g-titre-interlettre: -0.02em;
+  --g-h1: clamp(3rem, 6.5vw, 5rem);
+  --g-bouton-rayon: 0;
+  --g-bouton-hauteur: 3rem;
+  --g-b2-fond: transparent;
+  --g-b2-texte: var(--foreground);
+  --g-b2-bord: var(--foreground);
+  --g-carte-rayon: 0;
+  --g-carte-fond: transparent;
+  --g-carte-titre-police: var(--font-serif);
+  --g-carte-titre-poids: 400;
+  --g-carte-titre-taille: 1.5rem;
+  --g-champ-rayon: 0;
+  --g-nav-actif-texte: var(--foreground);
+  --g-nav-actif-trait: var(--foreground);
+  --g-encart-bord: var(--foreground);
+}

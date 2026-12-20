@@ -9,9 +9,10 @@ import {signalerApercu,useCanal} from './canal'
 import {SuiviMiseEnForme} from './MiseEnForme'
 import {useParcours} from './EnregistrementParcours'
 import {Guidage} from './Guidage'
+import type {PaletteModele} from './Style'
 import './atelier.css'
 
-export function Editeur({catalogue}:{catalogue:Catalog<any,any>}){
+export function Editeur({catalogue,designs}:{catalogue:Catalog<any,any>,designs?:PaletteModele}){
   const [surfaceId,surface]=useState(new URLSearchParams(location.search).get('surface')||'ecran')
   const [cible,viser]=useState<string>()
   const [etat,afficher]=useState('')
@@ -28,11 +29,11 @@ export function Editeur({catalogue}:{catalogue:Catalog<any,any>}){
     return ()=>window.removeEventListener('ouvrir-telecommande',lancer)
   },[surfaceId])
   if(couple)return <div className="apercu prototype">
-    <Bienvenue projet={projet} catalogue={catalogue}/>
+    <Bienvenue projet={projet} catalogue={catalogue} designs={designs}/>
     {parcours.commandes}
     {projet.etat.mode==='Utiliser'&&projet.etat.pages.length>0&&<Guidage key={projet.etat.active+':'+projet.etat.session} projet={projet}/>}
     <SuiviMiseEnForme etat={projet.etat.miseEnForme} flottant/>
-    {projet.etat.esquisse?.page===projet.etat.active&&<PastilleEsquisse debut={projet.etat.esquisse.debut} finir={fin=>void projet.piloter({finEsquisse:fin})}/>}
+    {projet.etat.esquisse&&projet.etat.esquisse.page===projet.etat.active&&<PastilleEsquisse debut={projet.etat.esquisse.debut} finir={fin=>void projet.piloter({finEsquisse:fin})}/>}
     {/* Le paramètre de lancement peut désigner une page absente du projet restauré. */}
     {projet.etat.pages.some(p=>p.id===projet.etat.active)&&<Gestes key={projet.etat.active+':'+projet.etat.session+':'+effacement} projet={projet} enregistrerParcours={parcours.enregistrer} surfaceId={projet.etat.active} {...{catalogue,action,cible,viser,surface}} afficher={projet.dire} demander={afficher}/>}
   </div>

@@ -1,0 +1,19 @@
+/* Gabarit Ruban : réglages lus par ../commun.css. Adapté du thème Ribbon de Hallmark (MIT, voir LICENSE-hallmark). */
+:root[data-gabarit=ruban] [data-surface] [data-noeud=root] {
+  --g-titre-poids: 400;
+  --g-titre-interlettre: -0.035em;
+  --g-bouton-rayon: 999px;
+  --g-bouton-hauteur: 3.25rem;
+  --g-b2-fond: var(--card);
+  --g-b2-texte: var(--foreground);
+  --g-b2-bord: var(--border);
+  --g-carte-rayon: 20px;
+  --g-carte-bord: var(--border);
+  --g-carte-titre-poids: 500;
+  --g-champ-rayon: 12px;
+  --g-nav-rayon: 999px;
+  --g-nav-actif-fond: var(--accent);
+  --g-nav-actif-texte: var(--accent-foreground);
+  --g-encart-fond: var(--accent);
+  --g-encart-texte: var(--accent-foreground);
+}

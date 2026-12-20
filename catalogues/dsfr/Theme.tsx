@@ -3,10 +3,16 @@ import {wcagContrast} from 'culori'
 import {useEffect} from 'react'
 import {useIsDark} from '@codegouvfr/react-dsfr/useIsDark'
 import {useTheme,type Theme,type Variables} from '../../packages/themes/suivre'
+import {hallmark} from './gabarits/hallmark/index.mjs'
 import './gabarits/epure/epure.css'
 import './gabarits/commun.css'
 import '../../packages/themes/polices.css'
 import.meta.glob('./gabarits/*/style.css',{eager:true})
+
+// Les propriétés proviennent uniquement des fiches locales du catalogue.
+const stylesHallmark=new Map(hallmark.map(({cle,regles})=>[cle,
+  ':root[data-gabarit='+cle+'] [data-surface] [data-noeud=root]{'+
+  Object.entries(regles).map(([k,v])=>'--g-'+k+':'+v).join(';')+'}']))
 
 const alias:Record<string,string[]>={
   background:['background-default-grey','background-raised-grey'],
@@ -105,5 +111,5 @@ export function ThemeRendu({theme:t}:{theme?:Theme}){
     const enfant=id&&vars.radius?'[data-surface="'+page+'"] [data-noeud] button[data-enfant="'+id+'"]{border-radius:'+vars.radius+'}':''
     return enfant+(!id&&vars.background?sel.split(' ')[0]+'{background:'+vars.background+';min-height:100dvh}':'')+traduire(sel,vars,t.mode==='libre',!!id)
   }).join('\n')
-  return <style data-theme-prototype="" data-aspect={aspect}>{css}</style>
+  return <style data-theme-prototype="" data-aspect={aspect}>{(stylesHallmark.get(t.gabarit??'')??'')+css}</style>
 }

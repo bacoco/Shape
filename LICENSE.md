@@ -2,6 +2,8 @@
 >
 > Cette licence ne porte que sur Shape. Elle ne donne aucun droit sur le DSFR lui-même, dont l'utilisation est encadrée par ses [modalités d'utilisation](https://www.systeme-de-design.gouv.fr/version-courante/fr/composants) : réservé aux services de l'État et aux sites en .gouv.fr. Les polices Marianne et la marque de l'État ne sont pas couvertes. Les bibliothèques dont Shape dépend gardent leurs propres licences (A2UI : Apache 2.0 ; `@codegouvfr/react-dsfr` : MIT).
 >
+> Les fichiers et contributions sous licence MIT signalés par `catalogues/dsfr/gabarits/*/LICENSE-hallmark` et `packages/themes/LICENSE-tweakcn` sont exclus de la Licence Ouverte 2.0 et restent sous licence MIT.
+>
 > Shape est un projet non officiel : il n'émane ni du Service d'information du Gouvernement ni de l'équipe du DSFR.
 
 # LICENCE OUVERTE 2.0 / OPEN LICENCE 2.0

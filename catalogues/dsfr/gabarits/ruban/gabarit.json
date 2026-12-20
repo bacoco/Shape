@@ -1,0 +1,9 @@
+{
+  "nom": "Ruban",
+  "ordre": 12,
+  "source": "Hallmark",
+  "origine": "ribbon",
+  "aspect": "light",
+  "description": "Fond blanc cassé, titres légers et boutons arrondis bleu-vert. Inspiré de Ribbon de Hallmark.",
+  "communs": {"Entete": {"marque": "aucune"}, "PiedPage": {"marque": "aucune"}}
+}

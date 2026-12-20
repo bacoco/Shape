@@ -1,0 +1,9 @@
+{
+  "nom": "Ultraviolet",
+  "ordre": 14,
+  "source": "Hallmark",
+  "origine": "ultraviolet",
+  "aspect": "light",
+  "description": "Fond lavande, titres en minuscules et boutons violets arrondis. Inspiré d’Ultraviolet de Hallmark.",
+  "communs": {"Entete": {"marque": "aucune"}, "PiedPage": {"marque": "aucune"}}
+}

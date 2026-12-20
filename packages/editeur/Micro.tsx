@@ -60,17 +60,12 @@ export function Micro({catalogue,modeleStyle}:{modeleStyle:PaletteModele,catalog
     if(nom==='Édition'&&outil==='Utiliser')void projet.piloter({mode:'Montrer'})
     if(nom==='Conversation')requestAnimationFrame(saisirDemande)
   }
-  const [nouveauProjet,demanderNouveauProjet]=useState(0)
-  useEffect(()=>{
-    proposer(undefined)
-    demanderNouveauProjet(0)
-  },[projet.etat.espace])
+  useEffect(()=>{proposer(undefined)},[projet.etat.espace])
   async function preparerPlan(demande:string,prd=false){
     if(preparation)return
     if(!prd&&demandeNouveauProjet(demande)){
-      ajouter('assistant',tr('Confirmez dans Pages : le projet actuel sera archivé et le nouveau s’ouvrira sur la page d’accueil.','Confirm in Pages: the current project will be archived and the new one opens on the welcome page.'))
-      choisirOnglet('Pages')
-      demanderNouveauProjet(n=>n+1)
+      ajouter('assistant',tr('Choisissez le design et confirmez dans la fenêtre « Nouveau projet » de la maquette.','Choose a design and confirm in the mockup’s New project dialog.'))
+      diffuser({type:'nouveau-projet'})
       return
     }
     const theme=!prd&&directiveTheme(demande,modeleStyle.nom)
@@ -737,7 +732,7 @@ export function Micro({catalogue,modeleStyle}:{modeleStyle:PaletteModele,catalog
         />
     </div>}
     {couple&&onglet==='Style'&&<Style importer={()=>importer({})} modele={modeleStyle} surfaceId={surfaceId} cible={cible}/>}
-    {couple&&<div hidden={onglet!=='Pages'}><Pages key={projet.etat.espace} projet={projet} plan={plan} proposer={proposer} preparer={(s,prd)=>preparerPlan(s,prd).catch(()=>{})} annoter={annoterPage} occupe={!pret} nouveau={nouveauProjet} transmettre={async(c,t)=>{
+    {couple&&<div hidden={onglet!=='Pages'}><Pages key={projet.etat.espace} projet={projet} plan={plan} proposer={proposer} preparer={(s,prd)=>preparerPlan(s,prd).catch(()=>{})} annoter={annoterPage} occupe={!pret} transmettre={async(c,t)=>{
       const contexte=await appeler('lire_contexte',{surfaceId:c.page})
       if(contexte.version!==c.version)throw Error('La page a changé. Actualisez le commentaire.')
       await appeler('enregistrer_contexte',{surfaceId:c.page,version:contexte.version,revision:contexte.revision,selection:[{id:c.composant}]})

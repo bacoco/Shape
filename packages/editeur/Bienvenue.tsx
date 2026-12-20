@@ -6,12 +6,13 @@ import {useEffect,useRef,useState} from 'react'
 import type {Projet} from './projet'
 import {Projets} from './Projets'
 import {diffuser,useCanal} from './canal'
+import type {PaletteModele} from './Style'
 
 const cle=canalLocal('shape-bienvenue')
 const hote=window.frameElement?.matches('iframe[title="Maquette"]')?window.parent:window
 const estCanevas=()=>hote.location.hash==='#canevas'||hote.location.search==='?canevas'
 const mesProjets=()=>hote.location.hash==='#projets'
-export function Bienvenue({projet,catalogue}:{projet:Projet,catalogue:Catalog<any,any>}){
+export function Bienvenue({projet,catalogue,designs}:{projet:Projet,catalogue:Catalog<any,any>,designs?:PaletteModele}){
   const {demarrage,pages,active,accueil}=projet.etat
   const [vu,voir]=useState(()=>estCanevas()||mesProjets()?null:sessionStorage.getItem(cle))
   const [galerie,montrer]=useState(estCanevas)
@@ -96,5 +97,5 @@ export function Bienvenue({projet,catalogue}:{projet:Projet,catalogue:Catalog<an
   </div>
   return <Projets projet={projet} liste={liste} accueil={()=>naviguer('accueil')} projets={()=>naviguer('projets')}
     canevas={ouvrir} continuer={fermer} chat={()=>{fermer();diffuser({type:'ouvrir-chat'})}}
-    creation={creation} acquitter={()=>creer(false)}/>
+    creation={creation} acquitter={()=>creer(false)} designs={designs}/>
 }

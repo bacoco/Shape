@@ -1,0 +1,9 @@
+{
+  "nom": "Jardin",
+  "ordre": 13,
+  "source": "Hallmark",
+  "origine": "garden",
+  "aspect": "light",
+  "description": "Fond crème, titres vert foncé et boutons vert feuille. Inspiré de Garden de Hallmark.",
+  "communs": {"Entete": {"marque": "aucune"}, "PiedPage": {"marque": "aucune"}}
+}

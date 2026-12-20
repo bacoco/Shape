@@ -84,7 +84,8 @@ export function historiqueProjet(outil,o,lire,chaine){
           coeur.restaurer({journal:[],retours:[]})
           o.contextes.clear()
           o.propositions.clear()
-          o.theme={revision:o.theme.revision+1,mode:'officiel',aspect:'light',styles:{}}
+          // Avant la toute première page, les couleurs déjà réglées appartiennent à ce projet.
+          if(!vide||o.theme.gabarit||o.theme.charte||!o.theme.styles['*'])o.theme={revision:o.theme.revision+1,mode:'officiel',aspect:'light',styles:{}}
           const modele=a.action==='template'
           const bienvenue=!modele&&o.accueil
           coeur.appliquer('creer_surface',{surfaceId:id,composants:modele?o.template:bienvenue||o.nouvellePage({})})
